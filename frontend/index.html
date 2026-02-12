@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 My Todo List</h1>
+            <p class="subtitle">Stay organized and productive</p>
+        </header>
+
+        <main>
+            <!-- Add Todo Form -->
+            <div class="add-todo-section">
+                <form id="todo-form" class="todo-form">
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            id="todo-title" 
+                            placeholder="What needs to be done?" 
+                            required
+                            autocomplete="off"
+                        >
+                        <textarea 
+                            id="todo-description" 
+                            placeholder="Add a description (optional)"
+                            rows="2"
+                        ></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">+</span>
+                        Add Todo
+                    </button>
+                </form>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total</span>
+                    <span class="stat-value" id="total-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Active</span>
+                    <span class="stat-value" id="active-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Completed</span>
+                    <span class="stat-value" id="completed-count">0</span>
+                </div>
+            </div>
+
+            <!-- Todo List -->
+            <div class="todos-container">
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Loading todos...</p>
+                </div>
+                
+                <div id="error-message" class="error-message" style="display: none;"></div>
+                
+                <div id="empty-state" class="empty-state" style="display: none;">
+                    <div class="empty-icon">📋</div>
+                    <h3>No todos yet</h3>
+                    <p>Add your first todo to get started!</p>
+                </div>
+
+                <ul id="todo-list" class="todo-list"></ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ using Flask & Vanilla JS</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
